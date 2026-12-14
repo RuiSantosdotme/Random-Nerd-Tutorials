@@ -1,0 +1,28 @@
+{
+  "kind": "microgui.template",
+  "schema": 1,
+  "name": "Living room",
+  "description": "The room's temperature (its trend, today's low and high and the last 6 hours) and humidity from a BME280, and the weather outside",
+  "orientation": "landscape",
+  "icon": "home",
+  "size": { "w": 320, "h": 240 },
+  "params": [
+    { "id": "sensor", "label": "Climate sensor", "type": "source", "accepts": ["bme280", "bme688", "sht4x", "aht20"], "def": "sensor.bme280" },
+    { "id": "weather", "label": "Weather location", "type": "source", "accepts": "weather", "def": "weather.home" }
+  ],
+  "widgets": [
+    { "type": "panel", "x": 8, "y": 32, "w": 176, "h": 200, "props": { "bg": "surface" } },
+    { "type": "value", "x": 8, "y": 32, "w": 176, "h": 104,
+      "props": { "title": "Temperature", "decimals": 1, "trend": true, "minmax": true, "card": "transparent" },
+      "bind": { "value": { "var": "{sensor}.temperature" } } },
+    { "type": "sparkline", "x": 18, "y": 144, "w": 156, "h": 80,
+      "props": { "color": "accent", "hours": 6, "side": "none" },
+      "bind": { "value": { "var": "{sensor}.temperature" } } },
+    { "type": "value", "x": 192, "y": 32, "w": 120, "h": 104,
+      "props": { "title": "Humidity", "decimals": 0, "trend": true, "minmax": true },
+      "bind": { "value": { "var": "{sensor}.humidity" } } },
+    { "type": "weather_now", "x": 192, "y": 144, "w": 120, "h": 88,
+      "props": { "look": "standard" },
+      "slots": { "source": "{weather}" } }
+  ]
+}
